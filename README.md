@@ -32,6 +32,14 @@ Shinryuu in 23:38.98* (85,279 frames, FCEUX 2.3.0, power-on start, old PPU).
 | `movies/rockman2-v6.4-85005.fm2` | 85,005 | 23:34.421 | verified on both cores |
 | `movies/rockman2-v6.5-85004.fm2` | 85,004 | 23:34.404 | verified on both cores |
 | `movies/rockman2-v6.6-84995.fm2` | **84,995** | **23:34.255** | verified on FCEUX master core and FCEUX 2.3.0 core |
+| `movies/rockman2-v6.6r-84995.fm2` | **84,995** | **23:34.255** | v6.6 with 16 input frames re-tuned; verified on FCEUX 2.3.0, and plays to the end on the cycle-accurate model RatNes in 5 of 18 power-on states |
+
+**Would it run on a console?** v6.6 breaks on [RatNes](https://github.com/mikolalysenko/ratnes),
+a cycle-accurate NES model, at Air Man's DelayScroll. v6.6r, the same run with 16
+input frames changed, plays to the end there in 5 of 18 power-on states; the
+publication does so in 4 of them. No movie here has been tested on real
+hardware. [docs/ratnes.md](docs/ratnes.md) has the results by power-on state and
+the first lower bounds obtained with RatNes. <!-- no-claim -->
 
 **How sure are the dead ends?** [docs/closures.md](docs/closures.md) is an
 adversarial audit of every claim in this project that a saving is impossible.
@@ -1046,6 +1054,8 @@ python3 tools/proof/pfcheck.py tools/proof/certs/cert_menu77716.json.gz --rom "$
   (`driver.cpp`, `Makefile`), Python bindings (`rm2.py`): power-on, per-frame
   input, in-memory savestates, FCEUX's own `.fm2` playback, exec/read/write
   hooks, native exec breakpoints, ROM-bank disassembly.
+* `tools/ratnes/ratnes_check.py` — plays a movie on RatNes in chosen power-on states,
+  reports the first frame that differs from FCEUX, and re-tunes harmless presses.
 * `tools/verify.py` — plays an `.fm2` through FCEUX's movie loader and checks the
   ending.
 * `tools/resync.py` — continues a modified movie along the original, absorbing

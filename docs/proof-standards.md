@@ -137,7 +137,9 @@ All proofs here are about FCEUX, because FCEUX is the judge. How a console behav
 | MMC1 writes on consecutive cycles | ignored, using a timestamp test (`mmc1.cpp`, `lreset + 2`) | ignored by the chip | the bank-switch sequences, which the static analysis models as FCEUX does |
 | sound | The harness runs with sound output off. The APU's CPU-visible state still advances (assumption A-HARNESS). | the real APU | nothing the CPU can see, if A-HARNESS holds |
 
-The certified search's state-identity test T4 shows how fine the margins are. In otherwise identical states, moving the CPU's cycle overshoot by 1-3 cycles changed the RAM 6-272 frames later in 23 of 297 tries. So no claim in this project says anything about a console, and "this movie syncs on a console" is UNSUPPORTED.
+The certified search's state-identity test T4 shows how fine the margins are. In otherwise identical states, moving the CPU's cycle overshoot by 1-3 cycles changed the RAM 6-272 frames later in 23 of 297 tries. So the FCEUX-based claims in this project say nothing about a console, and "this movie syncs on a console" is UNSUPPORTED: nobody has tried it.
+
+Since 2026-12-31 there is evidence from a cycle-accurate model, RatNes ([ratnes.md](ratnes.md)). v6.6 does not play to the end on it in any of 18 power-on states; the re-tuned v6.6r does in 5 of them. For console questions RatNes is this project's source of truth until a movie is tested on hardware.
 
 ### 1.6 What is not trusted
 
@@ -588,10 +590,10 @@ L* = 84,995, or the length of the best movie at the time.
 * **The static analysis does not converge yet.** 1,921 of 2,048 RAM bytes become "any value", so no whole-program lemma exists yet.
 * **The route space is large.** Even the robot-master order is settled only as an ESTIMATE, with a margin of at least 140 frames.
 * **Lag frames** need cycle-exact lower bounds, which no tool here computes.
-* **There is no formal model of the NES**, let alone of FCEUX, in any proof assistant.
-  * The "kernel" of our proofs is FCEUX itself plus our checkers.
-  * Our transcription of FCEUX's CPU is tested, not proven.
-  * A Lean proof of the whole run would first need a formalised 6502, MMC1 and the relevant PPU and APU behaviour, shown to agree with FCEUX.
+* **There was no formal model of the NES when this section was written.** OVERTAKEN on 2026-12-31: RatNes is a cycle-accurate NES model in the language Rattle, with machine-checked proofs, and it covers this game's MMC1 cartridge. There is still none of FCEUX.
+  * Its checked search gives local lower bounds on our ROM; [ratnes.md](ratnes.md) lists the ones obtained.
+  * Its whole-game certificates do not cover MMC1 cartridges. The one route that does (`liftcheck places`) needs a hand-made table of every reachable state, and none exists for any game.
+  * The "kernel" of our own proofs is still FCEUX itself plus our checkers, and our transcription of FCEUX's CPU is tested, not proven.
 
 ### 5.4 The realistic path
 
