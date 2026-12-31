@@ -4,18 +4,23 @@
 subcommands
   trace  MOVIE.fm2 OUT.npy           record the reference: game-state bytes after every frame on FCEUX 2.3.0 (needs --lib)
   rnm    MOVIE.fm2 OUT.rnm STATE     write the movie as a RatNes movie for one power-on state
-  replay MOVIE.fm2 REF.npy [STATE..] play it on RatNes in the given power-on states (default: 18) and report the first
-                                     frame whose game state differs from the reference
-  retune MOVIE.fm2 REF.npy OUT.fm2 STATE   repair a desynchronised movie: before each break, change only presses that do
-                                     not move Mega Man (B, Up, Down) until the game state is back on the reference
+  replay MOVIE.fm2 REF.npy [STATE..] play it on RatNes in the given power-on states (default: 18) and report where the
+                                     game state differs from the reference, and whether it gets back in step
+  retune MOVIE.fm2 REF.npy OUT.fm2 STATE   repair a desynchronised movie by random search: before each break, change only
+                                     B, Up and Down until the game state is back on the reference
 
 STATE is RAM/get-first/dot-offset[/alignment], for example stripes/0/2, fill:00/1/0 or fill:ff/0/1.
-"In step" means: the bytes in STATE_BYTES agree after every frame (from frame 200 on; the boot is skipped).
+"In step" means: the bytes in STATE_BYTES equal the reference after every frame (from frame 200 on; the boot is skipped).
+A single differing frame is not a break: the random-number byte can be off for a few frames and come back. "breaks" means
+that the state kept differing for PERSIST frames in a row, or was still different at the end.
+REF.npy is the FCEUX trace of the run that the movie should follow. For a re-tuned movie that is the trace of the movie it
+was made from; its own FCEUX trace can differ from that for a few frames.
 RatNes boots this game 10 frames (fill:00), 7 or 8 frames (fill:ff) earlier than FCEUX, 0 with FCEUX's own RAM pattern
 (stripes). The movie's leading blank frames are cut by that amount, so that the game gets every press at the same game frame.
 
 RatNes is run as a separate program: --ratnes "COMMAND", for example a sandbox wrapper followed by the binary. If the wrapper
 shows the ROM or the work directory under other names, give them with --rom-inside and --work-inside.
+After retune, run replay on the result and tools/verify.py on FCEUX: a repair is only a candidate until both pass.
 Nothing here is a proof. A replay that stays in step is a fact about RatNes's model for that one power-on state.
 """
 import argparse
@@ -34,6 +39,8 @@ import rm2  # noqa: E402
 # frame-rule counter, stage, X screen, X, X sub, Y, Y sub, energy, boss energy, RNG
 STATE_BYTES = [0x1C, 0x2A, 0x440, 0x460, 0x480, 0x4A0, 0x4C0, 0x6C0, 0x6C1, 0x4A]
 SKIP = 200                       # frames of boot and title that are not compared
+PERSIST = 2000                   # replay: this many differing frames in a row count as a break
+SETTLE = 60                      # retune: a difference that lasts this long gets repaired
 RAMS = ('stripes', 'fill:00', 'fill:ff')
 ALL = ['%s/%d/%d' % (r, g, d) for r in RAMS for g in (0, 1) for d in (0, 1, 2)]
 
@@ -117,16 +124,24 @@ class Rat:
                 os.remove(os.path.join(self.a.work, self.tag + e))
 
 
-def first_break(r, pads, ref, k, boot):
-    """Play from frame k on; first frame (in movie numbering) that differs from the reference, or None."""
+def compare(r, pads, ref, k, boot, persist):
+    """Play from frame k on. Returns (break, differing): the first frame of a difference that lasted `persist` frames or
+    until the end (None if there is none), and every differing frame before that. Movie numbering without the boot shift."""
+    seen, run = [], None
     while k < len(pads):
         n = min(512, len(pads) - k)
-        bad = np.nonzero((r.play(pads[k:k + n]) != ref[k:k + n]).any(1))[0]
-        bad = [k + int(x) for x in bad if k + x + boot >= SKIP]
-        if bad:
-            return bad[0]
+        diff = (r.play(pads[k:k + n]) != ref[k:k + n]).any(1)
+        for i in range(n):
+            f = k + i
+            if not diff[i] or f + boot < SKIP:
+                run = None
+                continue
+            run = f if run is None else run
+            seen.append(f)
+            if f - run + 1 >= persist:
+                return run, [x for x in seen if x < run]
         k += n
-    return None
+    return run, [x for x in seen if run is None or x < run]
 
 
 def load(a, state):
@@ -163,52 +178,56 @@ def replay(a):
     for s in a.states or ALL:
         pads, ref, boot = load(a, s)
         r = Rat(a, s)
-        d = first_break(r, pads, ref, 0, boot)
+        d, seen = compare(r, pads, ref, 0, boot, PERSIST)
         r.close()
         good += d is None
-        print('%-12s %s' % (s, 'in step to the end' if d is None else 'breaks at frame %d' % (d + boot)), flush=True)
-    print('in step to the end in %d of %d states' % (good, len(a.states or ALL)))
+        note = ''
+        if seen:
+            note = ' (%d frame%s between %d and %d differ and the state comes back)' % (
+                len(seen), 's' * (len(seen) > 1), seen[0] + boot, seen[-1] + boot)
+        print('%-12s %s%s' % (s, 'to the end' if d is None else 'breaks at frame %d' % (d + boot), note), flush=True)
+    print('to the end in %d of %d states' % (good, len(a.states or ALL)))
 
 
 def retune(a):
     random.seed(a.seed)
     pads, ref, boot = load(a, a.state)
+    hdr, fr = rm2.read_fm2(a.movie)
+    last = len(fr) - boot                       # frames from here on are padding and cannot be edited
     orig, t0, tries = list(pads), time.time(), 0
     r = Rat(a, a.state)
-    d = first_break(r, pads, ref, 0, boot)
+    d = compare(r, pads, ref, 0, boot, SETTLE)[0]
     while d is not None and time.time() - t0 < a.seconds:
         print('breaks at frame %d (%d tries so far)' % (d + boot, tries), flush=True)
         r.close()
         r = Rat(a, a.state)
-        start = d - random.choice((50, 70, 90))
+        start, stop = d - random.choice((50, 70, 90)), min(d + 1, last)
+        if start < 0 or start >= stop or d + 13 > len(pads):
+            break
         r.step(pads[:start])
         r.save()
         while time.time() - t0 < a.seconds:
-            q = pads[start:d + 1]
+            q = pads[start:stop]
             if random.random() < .5:
-                q = [p & ~0x36 for p in q]
+                q = [p & ~0x32 for p in q]
             for _ in range(random.randint(1, 6)):
-                q[random.randrange(len(q))] ^= random.choice((2, 2, 2, 2, 4, 16, 32, 34, 18))
+                q[random.randrange(len(q))] ^= random.choice((2, 2, 2, 2, 16, 32, 34, 18))
+            new = pads[:start] + q + pads[stop:]
             tries += 1
             r.load()
-            r.step(q)
+            r.step(new[start:d + 1])
             if (r.play(pads[d + 1:d + 13])[-1] != ref[d + 12]).any():
                 continue
             r.load()
-            r.step(q)
-            new = pads[:start] + q + pads[d + 1:]
-            d2 = first_break(r, new, ref, d + 1, boot)
-            if d2 is None or d2 > d + 60:
+            d2 = compare(r, new, ref, start, boot, SETTLE)[0]       # from the first edited frame on
+            if d2 is None or d2 > d + SETTLE:
                 pads, d = new, d2
                 break
     r.close()
     if d is not None:
         sys.exit('stopped at frame %d after %d tries; nothing written' % (d + boot, tries))
-    hdr, fr = rm2.read_fm2(a.movie)
-    full = [p for _, p in fr][:boot] + pads
-    full = full[:len(fr)]
-    rm2.write_fm2(a.out, hdr, full)
-    print('in step to the end after %d tries; %d frames differ from the input movie' %
+    rm2.write_fm2(a.out, hdr, [p for _, p in fr][:boot] + pads[:last])
+    print('repaired after %d tries; %d frames differ from the input movie. Now run replay on it, and tools/verify.py' %
           (tries, sum(x != y for x, y in zip(orig, pads))))
 
 

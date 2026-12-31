@@ -32,16 +32,16 @@ Shinryuu in 23:38.98* (85,279 frames, FCEUX 2.3.0, power-on start, old PPU).
 | `movies/rockman2-v6.4-85005.fm2` | 85,005 | 23:34.421 | verified on both cores |
 | `movies/rockman2-v6.5-85004.fm2` | 85,004 | 23:34.404 | verified on both cores |
 | `movies/rockman2-v6.6-84995.fm2` | 84,995 | 23:34.255 | verified on FCEUX master core and FCEUX 2.3.0 core |
-| `movies/rockman2-v6.6r-84995.fm2` | **84,995** | **23:34.255** | **current main movie**: v6.6 with 16 input frames re-tuned. Verified on FCEUX master core and FCEUX 2.3.0 core; also plays to the end on the cycle-accurate model RatNes in 5 of 18 power-on states |
+| `movies/rockman2-v6.6r-84995.fm2` | **84,995** | **23:34.255** | **current main movie**: v6.6 with 16 input frames re-tuned. Verified on FCEUX master core and FCEUX 2.3.0 core; plays to the end on the NES model RatNes in 9 of the 18 power-on states tried (v6.6: none, the publication: 4) |
 
 **The main movie is v6.6r** (`movies/rockman2-v6.6r-84995.fm2`), 284 frames
 (4.73 s) faster than the publication. It is v6.6 with 16 input frames changed
-(B, Up and Down only, in Air Man's and Wood Man's stages), so that it also plays
-on an accurate console model. <!-- no-claim -->
+(B, Up and Down only, in Air Man's and Wood Man's stages), so that it can also
+play to the end on RatNes, a detailed NES model. <!-- no-claim -->
 * **Would it run on a console?** v6.6 breaks on
   [RatNes](https://github.com/mikolalysenko/ratnes), a cycle-accurate NES model,
-  at Air Man's DelayScroll. v6.6r plays to the end there in 5 of 18 power-on
-  states; the publication does so in 4 of them. No movie here has been tested on
+  at Air Man's DelayScroll in all 18 power-on states tried. v6.6r plays to the
+  end there in 9 of them, the publication in 4. No movie here has been tested on
   real hardware. [docs/ratnes.md](docs/ratnes.md) has the results by power-on
   state and the first lower bounds obtained with RatNes. <!-- no-claim -->
 * **Verification.**
@@ -447,7 +447,9 @@ faster than v5.5. One more lag frame is gone, this time in Bubble Man's stage.
     independent rules check. Both found it valid.
   * **Caveat for console verification:** Bubble's DelayDownScroll now lands
     only about 2 CPU cycles inside its window (v5.5: about 22). Both FCEUX
-    cores agree, but this is the most cycle-sensitive moment in the run.
+    cores agree. (On RatNes this scroll holds in v6.6r. The weak spots there
+    are Air Man's DelayScroll in v6.6 and Wood Man's in the publication, see
+    [docs/ratnes.md](docs/ratnes.md).)
   * `movies/rockman2-v5.6-edits.json` (61 blocks) rebuilds it from the
     publication with `tools/make_movie.py`.
 
@@ -1071,7 +1073,8 @@ python3 tools/proof/pfcheck.py tools/proof/certs/cert_menu77716.json.gz --rom "$
   input, in-memory savestates, FCEUX's own `.fm2` playback, exec/read/write
   hooks, native exec breakpoints, ROM-bank disassembly.
 * `tools/ratnes/ratnes_check.py` — plays a movie on RatNes in chosen power-on states,
-  reports the first frame that differs from FCEUX, and re-tunes harmless presses.
+  reports where it differs from FCEUX and whether it gets back in step, and
+  searches for a repair by changing B, Up and Down presses.
 * `tools/verify.py` — plays an `.fm2` through FCEUX's movie loader and checks the
   ending.
 * `tools/resync.py` — continues a modified movie along the original, absorbing

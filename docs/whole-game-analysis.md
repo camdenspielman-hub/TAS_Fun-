@@ -289,8 +289,10 @@ relies on, all measured in the emulator.
   frames early.
 
 **DelayScrolls need cycle-exact CPU load on the check frame.**
-* The interrupt has to land on the bank switch at $C7A5 (17-50 cycles before
-  it), and the deferred sound routine must leave an allowed Y.
+* The interrupt has to land inside the bank-switch routine called at $C7A5
+  (17-50 cycles after that call starts), and the deferred sound routine must
+  leave an allowed Y. On the NES model RatNes v6.6's Air Man check misses this
+  window by a few cycles; v6.6r is re-tuned for it ([ratnes.md](ratnes.md)).
 * Shinryuu's visible inputs alone were often a few hundred cycles off on our
   timeline. That is because the CPU phase depends on the whole input history,
   including his style-only changes. Two loads that never show on screen made up

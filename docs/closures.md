@@ -2,7 +2,7 @@
 
 audit_synth, 2026-11-07. This merges the adversarial closure audit (workflow wf_6d67179b-35d): six area ledgers (`agents/audit/<area>/LEDGER.md`), six hole checks (`agents/audit/holecheck_<area>/NOTES.md`), and the later results that changed a verdict (r1dds, the routing deep-dive and routing-closure agents, the glitch-discovery and proof workflows). Paths such as `agents/...` refer to the project's working notes, which are not part of this repository; each entry here states its evidence on its own.
 
-Committed best: **v6.6r = 84,995 frames**, 284 under publication #4410. It is v6.6 with 16 harmless input frames changed so that it also plays on the cycle-accurate model RatNes ([ratnes.md](ratnes.md)); its route, fights and lag frames are v6.6's. Frame numbers are v6.2's unless marked. v6.5 is identical to v6.2 before frame 74299 (Wily 4) and runs 1 to 6 frames earlier after it. v6.6 is identical to v6.5 before frame 80264 (the Wily 5 Crash Man refight) and ends 9 frames earlier.
+Committed best: **v6.6r = 84,995 frames**, 284 under publication #4410. It is v6.6 with 16 harmless input frames changed so that it can also play to the end on the NES model RatNes (in 9 of the 18 power-on states tried, v6.6 in none; [ratnes.md](ratnes.md)); its route, fights and lag frames are v6.6's. Frame numbers are v6.2's unless marked. v6.5 is identical to v6.2 before frame 74299 (Wily 4) and runs 1 to 6 frames earlier after it. v6.6 is identical to v6.5 before frame 80264 (the Wily 5 Crash Man refight) and ends 9 frames earlier.
 
 Contents: 1 The short answer. 2 How to read this. 3 The big questions (R1 and R2, the robot-master order, unknown glitches, the second discovery round). 4 Reopened leads, ranked. 5 Recurring blind spots: a checklist. 6 The ledgers, area by area.
 
@@ -40,7 +40,7 @@ So about one closure in four has a complete argument. A third are exhaustive onl
 **Closures that now rest on a complete argument or a sound bound** (examples):
 * Heat stage, health fill to stage end (prew1-06): Heat Man's AI code, the door clamp that fixes Mega Man's start X, the earliest first hit (REAL), and the contact box that forces the 29-frame teleport.
 * The Wily 5 refight skip needs arbitrary code execution (w5-57, glitchsurvey-04): code.
-* All nine W5/W6 pause menus are at their minimum: certified exhaustive search (pf_search), re-checked by pf_check.
+* The W5/W6 pause menus are at their minimum, with one exception: certified exhaustive search (pf_search), re-checked by pf_check. The exception is the 79,779 menu (26 frames, 25 possible: `cert_menuP79781`). The movie does not take that frame, because it flips the `$1C` parity that a later fight needs.
 * Heat refight kill to Air refight fill (w5-16, w5-47): Heat Man's last dash cannot give 4 more frames (the bound fails by 1/256 px), and the hub walk is exactly minimal (969 REAL runs; the last 4 frames certified).
 * Wily Machine phase 1 cannot reach the next 4-frame step (wmw6-08): a sound relaxation over every jump schedule and throw allows at most 26 of the 28 hits.
 * Wily Machine phase 2 cannot die before fill+60 (wmw6-19): relaxation over every movement; the floor is the only surface (RAM scan).

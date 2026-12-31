@@ -80,7 +80,7 @@ Two builds of this code are used.
 
 A core is identified by its FCEUX source revision, not by the md5 of a library: two builds of the same source on different machines or paths need not be byte-identical. Every checker prints the md5 of the library it ran on, and the certificate envelopes record it for each re-check (for example, the project's first master build has md5 `a4165ff633a105971c343d84912f1406` and its 2.3.0 build `e53b31c958ce0038ee6d9dd3fe04c07e`; the re-checks made from the repository layout on 2026-11-07 used fresh builds of the same two revisions).
 
-**The judge core defines the truth** for this project, because a judge would replay the movie on the emulator it declares. Our analysis tools exist only for the working core. A lemma proven on the working core therefore holds for the judge core only under assumption A-CORE-EQ, unless its checker has also been run on the judge core.
+**The judge core defines the truth** about what TASVideos would replay (for questions about the console, see 1.5), because a judge would replay the movie on the emulator it declares. Our analysis tools exist only for the working core. A lemma proven on the working core therefore holds for the judge core only under assumption A-CORE-EQ, unless its checker has also been run on the judge core.
 
 The evidence for A-CORE-EQ:
 * Both cores give identical per-frame CRC and lag flags on the 84,995 frames of v6.6 and of v6.6r, each plus 4,000 blank frames (and gave them on v6.5's 85,004 plus 3,000).
@@ -126,20 +126,20 @@ The exact wording of the TASVideos rule should be quoted from TASVideos at submi
 
 ### 1.5 Where FCEUX differs from a real console
 
-All proofs here are about FCEUX, because FCEUX is the judge. How a console behaves neither strengthens nor weakens them. Still, readers should know which results are specific to the emulator, because some of them sit within a few CPU cycles of failing.
+All proofs in this document are about FCEUX, because FCEUX is the judge. (The bounds in [ratnes.md](ratnes.md) are about RatNes.) How a console behaves neither strengthens nor weakens them. Still, readers should know which results are specific to the emulator, because some of them sit within a few CPU cycles of failing.
 
 | difference | FCEUX as used here | real console | what depends on it |
 |---|---|---|---|
 | power-on RAM | a fixed pattern, `00 00 00 00 FF FF FF FF` (measured) | not defined; varies between units | the sync of the whole movie |
 | CPU/PPU clock alignment at power-on | one fixed alignment | one of several, at random | every cycle-exact effect in this table |
-| PPU timing model | Old PPU: scanline-based, not exact to the dot. Measured here: normal NMIs start at CPU timestamp 127 or 130 into the frame, and frames alternate between 89,342 and 89,341 PPU dots by frame-index parity. | Exact to the dot. The short frame happens only on odd frames while rendering is on. | DelayScroll checks (the NMI must land 17-50 cycles before the bank switch at `$C7A5`); lag frames (the main loop must reach `$C08A` by about cycle 113 of the next frame); the RNG's carry |
+| PPU timing model | Old PPU: scanline-based, not exact to the dot. Measured here: normal NMIs start at CPU timestamp 127 or 130 into the frame, and frames alternate between 89,342 and 89,341 PPU dots by frame-index parity. | Exact to the dot. The short frame happens only on odd frames while rendering is on. | DelayScroll checks (the NMI must land 17-50 cycles after the bank-switch call at `$C7A5` starts, while `$C000` has `$68` set); lag frames (the main loop must reach `$C08A` by about cycle 113 of the next frame); the RNG's carry |
 | PPU warm-up after power-on; the race between a `$2002` read and the NMI; the OAM DMA length (513 or 514 cycles) | not checked against the FCEUX source here | documented hardware behaviour | power-on timing and per-frame cycle budgets |
 | MMC1 writes on consecutive cycles | ignored, using a timestamp test (`mmc1.cpp`, `lreset + 2`) | ignored by the chip | the bank-switch sequences, which the static analysis models as FCEUX does |
 | sound | The harness runs with sound output off. The APU's CPU-visible state still advances (assumption A-HARNESS). | the real APU | nothing the CPU can see, if A-HARNESS holds |
 
 The certified search's state-identity test T4 shows how fine the margins are. In otherwise identical states, moving the CPU's cycle overshoot by 1-3 cycles changed the RAM 6-272 frames later in 23 of 297 tries. So the FCEUX-based claims in this project say nothing about a console, and "this movie syncs on a console" is UNSUPPORTED: nobody has tried it.
 
-Since 2026-12-31 there is evidence from a cycle-accurate model, RatNes ([ratnes.md](ratnes.md)). v6.6 does not play to the end on it in any of 18 power-on states; the re-tuned v6.6r does in 5 of them. For console questions RatNes is this project's source of truth until a movie is tested on hardware.
+Since 2026-12-31 there is evidence from a model, though not from a console: RatNes ([ratnes.md](ratnes.md)). v6.6 does not play to the end on it in any of the 18 power-on states tried; the re-tuned v6.6r does in 9 of them. For console questions RatNes is this project's source of truth until a movie is tested on hardware.
 
 ### 1.6 What is not trusted
 
@@ -592,7 +592,7 @@ L* = 84,995, or the length of the best movie at the time.
 * **Lag frames** need cycle-exact lower bounds, which no tool here computes.
 * **There was no formal model of the NES when this section was written.** OVERTAKEN on 2026-12-31: RatNes is a cycle-accurate NES model in the language Rattle, with machine-checked proofs, and it covers this game's MMC1 cartridge. There is still none of FCEUX.
   * Its checked search gives local lower bounds on our ROM; [ratnes.md](ratnes.md) lists the ones obtained.
-  * Its whole-game certificates do not cover MMC1 cartridges. The one route that does (`liftcheck places`) needs a hand-made table of every reachable state, and none exists for any game.
+  * Its whole-game certificates do not cover MMC1 cartridges. The one route that does (`liftcheck places`) needs a table that covers every state reachable before the claimed frame. RatNes's repository has none for any game, and the checker refuses two addressing modes that Rockman 2 uses.
   * The "kernel" of our own proofs is still FCEUX itself plus our checkers, and our transcription of FCEUX's CPU is tested, not proven.
 
 ### 5.4 The realistic path
@@ -711,6 +711,11 @@ So the work is a ledger of obligations, filled in from the end of the run backwa
 
 **A-ROUTE**
 * *Statement:* the claim covers only runs that follow the current route: the robot-master order, the item and weapon plan, and no extra deaths. A claim with this assumption says nothing about other routes.
+
+**A-RATNES**
+* *Statement:* RatNes (commit `510591d`) behaves like an NES console for everything the claim uses. No claim about FCEUX needs it. Every reading of [ratnes.md](ratnes.md) as a statement about real hardware does.
+* *Evidence:* the author's test suites, which we have not re-run. In our replays Mesen 0.9.9 gave the same results as RatNes for the three movies compared.
+* *To discharge:* play the movie on a console.
 
 ## 7. How to re-check from a clean clone
 

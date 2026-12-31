@@ -530,7 +530,7 @@ Each is below its stage-end rule alone.
 * **Special objects** (Yoku blocks, Crash walls, lifts, clouds, Boobeam walls, dragon blocks). Only their aliasing, timing and phantom-width aspects were checked.
 * **Level data.** Zip and death-warp scans exist. Ladder tops next to walls at screen edges (the G3 pattern) were checked only in W1 and W4.
 * **Sound-engine internals.** Isolated from game logic by code (3.6 P5).
-* **Hardware behaviour.** Not hunted; FCEUX 2.3.0 is the judge.
+* **Hardware behaviour.** Not hunted; FCEUX 2.3.0 is the judge. (Later, [ratnes.md](ratnes.md) replayed the movies on an NES model. It did not look for new glitches.)
 * **ACE.** Out of scope by the user's decision. Recorded once, not pursued:
   * the W5 dispatch with $AD >= $7F;
   * the hit dispatch with $A9 9-11;
