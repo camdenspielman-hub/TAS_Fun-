@@ -118,7 +118,7 @@ That is the only bound here that covers every way to play, and it is 8 frames ag
 sequence of the eight combinations of Up, Down and Start, one per frame on controller 1, from the START press that opens it.
 The goal is "the wanted weapon is selected and the menu is closed". Frames are counted from the frame after that press. <!-- no-claim -->
 
-* 46 menus are done; 2 searches are still running. The whole list is in [ratnes-menus.csv](ratnes-menus.csv).
+* 47 menus are done; 1 searches are still running. The whole list is in [ratnes-menus.csv](ratnes-menus.csv).
 * **33 of them have no slack**: no sequence is shorter than the one in the run [PROVEN-IN-MODEL: RatNes, RAM `00`, clock
   relation 0/0; Up, Down and Start on controller 1 only; controller 2 released, no reset].
 * **7 can be closed sooner** [PROVEN-IN-MODEL, as above]:
@@ -139,7 +139,7 @@ The goal is "the wanted weapon is selected and the menu is closed". Frames are c
   * The one at 72,202 in Wily 4 was put there on purpose in v5.9. It runs the frame counter one higher through room 32, and
     two lag frames disappear. <!-- no-claim -->
 
-* **6 are open.** The number of states grew past the search's limit of 60,000 per depth, so RatNes gives a range: no
+* **7 are open.** The number of states grew past the search's limit of 60,000 per depth, so RatNes gives a range: no
   sequence is shorter than the first number [PROVEN-IN-MODEL, as above], and the second is known to work.
 
 | START press at frame | stage | weapon chosen | frames used | fewest frames |
@@ -147,11 +147,20 @@ The goal is "the wanted weapon is selected and the menu is closed". Frames are c
 | 59,512 | Wily 2 | Leaf Shield | 26 | 22 to 26 |
 | 60,840 | Wily 2 | Item-1 | 25 | 23 to 25 |
 | 68,322 | Wily 3 | Quick Boomerang | 23 | 22 to 23 |
+| 74,309 | Wily 4 | Crash Bomber | 27 | 22 to 26 |
 | 78,837 | Wily 5 | Metal Blade | 23 | 22 to 23 |
-| 79,779 | Wily 5 | Air Shooter | 26 | 22 to 26 |
+| 79,779 | Wily 5 | Air Shooter | 26 | 22 to 25 |
 | 80,348 | Wily 5 | Metal Blade | 23 | 22 to 23 |
 
-  Longer searches for some of these are running. <!-- no-claim -->
+  Two of them do have a spare frame, and both are there on purpose:
+  * 74,309: v6.4 added a blank frame, which removes a lag frame in the Boobeam fight. A search of the last 7 frames of the
+    menu shows that 6 are enough. <!-- no-claim -->
+  * 79,779: the extra frame keeps the parity of the frame counter that a later fight needs. Played on RatNes, the menu is
+    closed after 25 frames if the cursor steps up with Up, Up+Down, nothing, Up. <!-- no-claim -->
+
+  For the menus of Wily 2, 4, 5 and 6, exhaustive searches on FCEUX had already found the second number to be the fewest
+  ([closures.md](closures.md), the second list and the entries wily123-30 and wily4-09). <!-- no-claim -->
+
 * A, B, Select, Left and Right were not tried. In tests they changed nothing in the menu except the stored pad bytes (92,256
   sampled steps on FCEUX, 600 replays on RatNes), but that is a test, not a proof [SEARCH-LIMITED].
 * Such a bound shortens nothing and does not settle the run. It says that this link of the chain, entered in this state,
