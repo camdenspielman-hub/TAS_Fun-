@@ -118,18 +118,40 @@ That is the only bound here that covers every way to play, and it is 8 frames ag
 sequence of the eight combinations of Up, Down and Start, one per frame on controller 1, from the START press that opens it.
 The goal is "the wanted weapon is selected and the menu is closed". Frames are counted from the frame after that press. <!-- no-claim -->
 
-* 6 menus are done; 42 searches are still running. The whole list is in [ratnes-menus.csv](ratnes-menus.csv).
-* **5 of them have no slack**: no sequence is shorter than the one in the run [PROVEN-IN-MODEL: RatNes, RAM `00`, clock
+* 46 menus are done; 2 searches are still running. The whole list is in [ratnes-menus.csv](ratnes-menus.csv).
+* **33 of them have no slack**: no sequence is shorter than the one in the run [PROVEN-IN-MODEL: RatNes, RAM `00`, clock
   relation 0/0; Up, Down and Start on controller 1 only; controller 2 released, no reset].
-* **1 can be closed sooner** [PROVEN-IN-MODEL, as above]:
+* **7 can be closed sooner** [PROVEN-IN-MODEL, as above]:
 
 | START press at frame | stage | weapon chosen | frames used | fewest frames | spare |
 |---|---|---|---|---|---|
 | 21,182 | Air Man | normal | 21 | 19 | 2 |
+| 25,681 | Crash Man | Atomic Fire | 22 | 21 | 1 |
+| 31,758 | Quick Man | Time Stopper | 18 | 17 | 1 |
+| 42,202 | Bubble Man | Item-1 | 18 | 16 | 2 |
+| 44,686 | Bubble Man | Metal Blade | 21 | 19 | 2 |
+| 55,602 | Wily 1 | Quick Boomerang | 30 | 23 | 7 |
+| 72,202 | Wily 4 | Item-1 | 18 | 17 | 1 |
 
-  These spare frames are not savings. The closure audit had found the ones before Wily 4 on FCEUX: cut alone, each of them
-  breaks something later in the run ([closures.md](closures.md), entry prew1-74). RatNes gives the same numbers there.
+  None of these spare frames is a saving; each one was known from the FCEUX work. <!-- no-claim -->
+  * The six before Wily 1: cut alone, each of them breaks something later in the run ([closures.md](closures.md), entry
+    prew1-74) [SEARCH-LIMITED: single cuts only].
+  * The one at 72,202 in Wily 4 was put there on purpose in v5.9. It runs the frame counter one higher through room 32, and
+    two lag frames disappear. <!-- no-claim -->
 
+* **6 are open.** The number of states grew past the search's limit of 60,000 per depth, so RatNes gives a range: no
+  sequence is shorter than the first number [PROVEN-IN-MODEL, as above], and the second is known to work.
+
+| START press at frame | stage | weapon chosen | frames used | fewest frames |
+|---|---|---|---|---|
+| 59,512 | Wily 2 | Leaf Shield | 26 | 22 to 26 |
+| 60,840 | Wily 2 | Item-1 | 25 | 23 to 25 |
+| 68,322 | Wily 3 | Quick Boomerang | 23 | 22 to 23 |
+| 78,837 | Wily 5 | Metal Blade | 23 | 22 to 23 |
+| 79,779 | Wily 5 | Air Shooter | 26 | 22 to 26 |
+| 80,348 | Wily 5 | Metal Blade | 23 | 22 to 23 |
+
+  Longer searches for some of these are running. <!-- no-claim -->
 * A, B, Select, Left and Right were not tried. In tests they changed nothing in the menu except the stored pad bytes (92,256
   sampled steps on FCEUX, 600 replays on RatNes), but that is a test, not a proof [SEARCH-LIMITED].
 * Such a bound shortens nothing and does not settle the run. It says that this link of the chain, entered in this state,

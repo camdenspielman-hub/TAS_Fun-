@@ -5,3 +5,43 @@ START press at frame,stage,weapon before,weapon chosen,frames used by v6.6r,fewe
 18360,Air Man,Item-1,normal,19,19,1363
 20890,Air Man,normal,Item-1,19,19,1590
 21182,Air Man,Item-1,normal,21,19,1491
+24926,Crash Man,normal,Item-1,20,20,6251
+25681,Crash Man,Item-1,Atomic Fire,22,21,10918
+25976,Crash Man,normal,Item-1,20,20,6269
+27334,Crash Man,Item-1,Item-2,16,16,31
+28350,Crash Man,Item-2,Air Shooter,21,21,14276
+30259,Quick Man,normal,Item-1,21,21,14520
+31758,Quick Man,Item-1,Time Stopper,18,17,102
+33315,Quick Man,Time Stopper,Item-1,18,18,467
+34442,Quick Man,Item-1,Crash Bomber,16,16,31
+36422,Metal Man,normal,Item-1,21,21,26069
+37611,Metal Man,Item-1,Item-2,16,16,31
+38802,Metal Man,Item-2,Item-1,16,16,31
+39092,Metal Man,Item-1,Quick Boomerang,22,22,30931
+41498,Bubble Man,normal,Item-2,19,19,1631
+42202,Bubble Man,Item-2,Item-1,18,16,31
+43407,Bubble Man,Item-1,Item-2,16,16,31
+44686,Bubble Man,Item-2,Metal Blade,21,19,1394
+47530,Wood Man,normal,Atomic Fire,16,16,31
+49178,Wood Man,normal,Air Shooter,18,18,495
+52854,Wily 1,normal,Item-2,19,19,1639
+54264,Wily 1,Item-2,Item-1,16,16,31
+55602,Wily 1,Item-1,Quick Boomerang,30,23,42126
+58696,Wily 2,normal,Item-1,21,21,17855
+59512,Wily 2,Item-1,Leaf Shield,26,22 to 26,60000
+60840,Wily 2,Leaf Shield,Item-1,25,23 to 25,60000
+61679,Wily 2,Item-1,Metal Blade,17,17,109
+65711,Wily 3,normal,Item-1,21,21,18057
+68322,Wily 3,Item-1,Quick Boomerang,23,22 to 23,60000
+70662,Wily 4,normal,Item-3,18,18,416
+72202,Wily 4,Item-3,Item-1,18,17,111
+73727,Wily 4,Item-1,Item-3,18,18,421
+74217,Wily 4,Item-3,Leaf Shield,22,22,45751
+76974,Wily 5,normal,Bubble Lead,20,20,4561
+77714,Wily 5,Bubble Lead,Leaf Shield,16,16,31
+78205,Wily 5,Leaf Shield,Air Shooter,16,16,31
+78837,Wily 5,Air Shooter,Metal Blade,23,22 to 23,60000
+79401,Wily 5,Metal Blade,Crash Bomber,16,16,31
+79779,Wily 5,Crash Bomber,Air Shooter,26,22 to 26,60000
+80348,Wily 5,Air Shooter,Metal Blade,23,22 to 23,60000
+83174,Wily 6,normal,Item-1,21,21,14651
