@@ -118,8 +118,8 @@ That is the only bound here that covers every way to play, and it is 8 frames ag
 sequence of the eight combinations of Up, Down and Start, one per frame on controller 1, from the START press that opens it.
 The goal is "the wanted weapon is selected and the menu is closed". Frames are counted from the frame after that press. <!-- no-claim -->
 
-* 47 menus are done; 1 searches are still running. The whole list is in [ratnes-menus.csv](ratnes-menus.csv).
-* **33 of them have no slack**: no sequence is shorter than the one in the run [PROVEN-IN-MODEL: RatNes, RAM `00`, clock
+* All 48 menus have been searched. The whole list is in [ratnes-menus.csv](ratnes-menus.csv).
+* **36 of them have no slack**: no sequence is shorter than the one in the run [PROVEN-IN-MODEL: RatNes, RAM `00`, clock
   relation 0/0; Up, Down and Start on controller 1 only; controller 2 released, no reset].
 * **7 can be closed sooner** [PROVEN-IN-MODEL, as above]:
 
@@ -134,23 +134,21 @@ The goal is "the wanted weapon is selected and the menu is closed". Frames are c
 | 72,202 | Wily 4 | Item-1 | 18 | 17 | 1 |
 
   None of these spare frames is a saving; each one was known from the FCEUX work. <!-- no-claim -->
-  * The six before Wily 1: cut alone, each of them breaks something later in the run ([closures.md](closures.md), entry
+  * The first six: cut alone, each of them breaks something later in the run ([closures.md](closures.md), entry
     prew1-74) [SEARCH-LIMITED: single cuts only].
   * The one at 72,202 in Wily 4 was put there on purpose in v5.9. It runs the frame counter one higher through room 32, and
     two lag frames disappear. <!-- no-claim -->
 
-* **7 are open.** The number of states grew past the search's limit of 60,000 per depth, so RatNes gives a range: no
+* **5 are open.** The number of states grew past the search's limit of 60,000 per depth, so RatNes gives a range: no
   sequence is shorter than the first number [PROVEN-IN-MODEL, as above], and the second is known to work.
 
 | START press at frame | stage | weapon chosen | frames used | fewest frames |
 |---|---|---|---|---|
 | 59,512 | Wily 2 | Leaf Shield | 26 | 22 to 26 |
 | 60,840 | Wily 2 | Item-1 | 25 | 23 to 25 |
-| 68,322 | Wily 3 | Quick Boomerang | 23 | 22 to 23 |
 | 74,309 | Wily 4 | Crash Bomber | 27 | 22 to 26 |
-| 78,837 | Wily 5 | Metal Blade | 23 | 22 to 23 |
 | 79,779 | Wily 5 | Air Shooter | 26 | 22 to 25 |
-| 80,348 | Wily 5 | Metal Blade | 23 | 22 to 23 |
+| 84,772 | Wily 6 | Bubble Lead | 25 | 23 to 25 |
 
   Two of them do have a spare frame, and both are there on purpose:
   * 74,309: v6.4 added a blank frame, which removes a lag frame in the Boobeam fight. A search of the last 7 frames of the

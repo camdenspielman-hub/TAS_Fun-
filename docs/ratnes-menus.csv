@@ -32,7 +32,7 @@ START press at frame,stage,weapon before,weapon chosen,frames used by v6.6r,fewe
 60840,Wily 2,Leaf Shield,Item-1,25,23 to 25,60000
 61679,Wily 2,Item-1,Metal Blade,17,17,109
 65711,Wily 3,normal,Item-1,21,21,18057
-68322,Wily 3,Item-1,Quick Boomerang,23,22 to 23,60000
+68322,Wily 3,Item-1,Quick Boomerang,23,23,88145
 70662,Wily 4,normal,Item-3,18,18,416
 72202,Wily 4,Item-3,Item-1,18,17,111
 73727,Wily 4,Item-1,Item-3,18,18,421
@@ -41,8 +41,9 @@ START press at frame,stage,weapon before,weapon chosen,frames used by v6.6r,fewe
 76974,Wily 5,normal,Bubble Lead,20,20,4561
 77714,Wily 5,Bubble Lead,Leaf Shield,16,16,31
 78205,Wily 5,Leaf Shield,Air Shooter,16,16,31
-78837,Wily 5,Air Shooter,Metal Blade,23,22 to 23,60000
+78837,Wily 5,Air Shooter,Metal Blade,23,23,70574
 79401,Wily 5,Metal Blade,Crash Bomber,16,16,31
 79779,Wily 5,Crash Bomber,Air Shooter,26,22 to 25,60000
-80348,Wily 5,Air Shooter,Metal Blade,23,22 to 23,60000
+80348,Wily 5,Air Shooter,Metal Blade,23,23,69663
 83174,Wily 6,normal,Item-1,21,21,14651
+84772,Wily 6,Item-1,Bubble Lead,25,23 to 25,60000
