@@ -31,15 +31,31 @@ Shinryuu in 23:38.98* (85,279 frames, FCEUX 2.3.0, power-on start, old PPU).
 | `movies/rockman2-v6.3-85006.fm2` | 85,006 | 23:34.438 | verified on both cores |
 | `movies/rockman2-v6.4-85005.fm2` | 85,005 | 23:34.421 | verified on both cores |
 | `movies/rockman2-v6.5-85004.fm2` | 85,004 | 23:34.404 | verified on both cores |
-| `movies/rockman2-v6.6-84995.fm2` | **84,995** | **23:34.255** | verified on FCEUX master core and FCEUX 2.3.0 core |
-| `movies/rockman2-v6.6r-84995.fm2` | **84,995** | **23:34.255** | v6.6 with 16 input frames re-tuned; verified on FCEUX 2.3.0, and plays to the end on the cycle-accurate model RatNes in 5 of 18 power-on states |
+| `movies/rockman2-v6.6-84995.fm2` | 84,995 | 23:34.255 | verified on FCEUX master core and FCEUX 2.3.0 core |
+| `movies/rockman2-v6.6r-84995.fm2` | **84,995** | **23:34.255** | **current main movie**: v6.6 with 16 input frames re-tuned. Verified on FCEUX master core and FCEUX 2.3.0 core; also plays to the end on the cycle-accurate model RatNes in 5 of 18 power-on states |
 
-**Would it run on a console?** v6.6 breaks on [RatNes](https://github.com/mikolalysenko/ratnes),
-a cycle-accurate NES model, at Air Man's DelayScroll. v6.6r, the same run with 16
-input frames changed, plays to the end there in 5 of 18 power-on states; the
-publication does so in 4 of them. No movie here has been tested on real
-hardware. [docs/ratnes.md](docs/ratnes.md) has the results by power-on state and
-the first lower bounds obtained with RatNes. <!-- no-claim -->
+**The main movie is v6.6r** (`movies/rockman2-v6.6r-84995.fm2`), 284 frames
+(4.73 s) faster than the publication. It is v6.6 with 16 input frames changed
+(B, Up and Down only, in Air Man's and Wood Man's stages), so that it also plays
+on an accurate console model. <!-- no-claim -->
+* **Would it run on a console?** v6.6 breaks on
+  [RatNes](https://github.com/mikolalysenko/ratnes), a cycle-accurate NES model,
+  at Air Man's DelayScroll. v6.6r plays to the end there in 5 of 18 power-on
+  states; the publication does so in 4 of them. No movie here has been tested on
+  real hardware. [docs/ratnes.md](docs/ratnes.md) has the results by power-on
+  state and the first lower bounds obtained with RatNes. <!-- no-claim -->
+* **Verification.**
+  * FCEUX's movie player on both cores gives 84,995 frames, with the alien dead
+    one frame after the last input (end-RAM md5 `9e075506…`, as for v6.6).
+  * Replayed frame by frame with 4,000 blank frames added, both cores give the
+    same RAM and lag flags on every frame.
+  * Against v6.6 the lag flag is the same on every frame. RAM differs for some
+    stretches after the changed presses and is equal again at the end.
+  * `movies/rockman2-v6.6r-edits.json` (61 blocks) rebuilds it from the
+    publication with `tools/make_movie.py`;
+    `movies/rockman2-v6.6r-edits-vs-v6.6.json` lists the 16 frames.
+* The description of v6.6 below applies to it too: the route, the fights, the lag
+  frames and the length are the same.
 
 **How sure are the dead ends?** [docs/closures.md](docs/closures.md) is an
 adversarial audit of every claim in this project that a saving is impossible.

@@ -13,7 +13,7 @@ hardware. The TASVideos judge core is still FCEUX 2.3.0, so every movie must als
   power-on states tried.
 * **A re-tuned v6.6 does.** [`movies/rockman2-v6.6r-84995.fm2`](../movies/rockman2-v6.6r-84995.fm2) changes 16 frames of
   input and has the same length, 84,995 frames. It plays to the end on RatNes in 5 of the 18 power-on states, and it
-  passes on FCEUX 2.3.0 with the same final RAM as v6.6.
+  passes on both FCEUX cores with the same final RAM as v6.6. It is the project's main movie now.
 * **The publication has the same weakness.** Movie #4410 plays to the end in 4 of the 18 states; in the other 14 it
   breaks at Wood Man's DelayScroll (frame 47,824).
 * **There is no useful lower bound for the whole run yet.** What is established is small and local: see section 4. <!-- no-claim -->
@@ -119,6 +119,7 @@ run reaches it [PROVEN-IN-MODEL: RatNes, for the inputs described below]:
 | 12,103 | Heat Man | normal | 17 | 17 | 581 |
 | 17,077 | Air Man | Item-1 | 19 | 19 | 1,630 |
 | 18,360 | Air Man | normal | 19 | 19 | 1,418 |
+| 76,974 | Wily 5 | Bubble Lead | 20 | 20 | 4,561 |
 | 79,799 | Wily 5 | Air Shooter | 6 | 6 | 7,775 |
 
 * The frames are counted from the frame after the START press that opens the menu.

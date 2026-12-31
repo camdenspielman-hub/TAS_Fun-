@@ -2,7 +2,7 @@
 
 audit_synth, 2026-11-07. This merges the adversarial closure audit (workflow wf_6d67179b-35d): six area ledgers (`agents/audit/<area>/LEDGER.md`), six hole checks (`agents/audit/holecheck_<area>/NOTES.md`), and the later results that changed a verdict (r1dds, the routing deep-dive and routing-closure agents, the glitch-discovery and proof workflows). Paths such as `agents/...` refer to the project's working notes, which are not part of this repository; each entry here states its evidence on its own.
 
-Committed best: **v6.6 = 84,995 frames**, 284 under publication #4410. Frame numbers are v6.2's unless marked. v6.5 is identical to v6.2 before frame 74299 (Wily 4) and runs 1 to 6 frames earlier after it. v6.6 is identical to v6.5 before frame 80264 (the Wily 5 Crash Man refight) and ends 9 frames earlier.
+Committed best: **v6.6r = 84,995 frames**, 284 under publication #4410. It is v6.6 with 16 harmless input frames changed so that it also plays on the cycle-accurate model RatNes ([ratnes.md](ratnes.md)); its route, fights and lag frames are v6.6's. Frame numbers are v6.2's unless marked. v6.5 is identical to v6.2 before frame 74299 (Wily 4) and runs 1 to 6 frames earlier after it. v6.6 is identical to v6.5 before frame 80264 (the Wily 5 Crash Man refight) and ends 9 frames earlier.
 
 Contents: 1 The short answer. 2 How to read this. 3 The big questions (R1 and R2, the robot-master order, unknown glitches, the second discovery round). 4 Reopened leads, ranked. 5 Recurring blind spots: a checklist. 6 The ledgers, area by area.
 
